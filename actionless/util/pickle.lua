@@ -25,6 +25,7 @@
    Licensed under the same terms as Lua itself.
 ]]--
 
+-- initially imported from http://lua-users.org/wiki/SaveTableToFile
 -- ported to Gio by Y. Kirylau
 
 local log = require("actionless.util.debug").log
