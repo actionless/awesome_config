@@ -19,7 +19,7 @@ function menu_gen.generate(callback)
   local items = menu_addon.clients_with_icons_menugen()
   for _, item in ipairs(items) do
     table.insert(result, { name = item[1],
-                 cmdline = item[2],
+                 action = item[2],
                  icon = item[3] and surface.duplicate_surface(item[3]),
                  category = "none" })
   end

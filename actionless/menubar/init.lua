@@ -161,28 +161,19 @@ local function perform_action(o, with_shell)
     if not o then return end
     if o.key then
         current_category = o.key
-        local new_prompt = shownitems[current_item].name .. ": "
+        local new_prompt = o.name .. ": "
         previous_item = current_item
         current_item = 1
         return true, "", new_prompt
-    elseif shownitems[current_item].cmdline then
-        local is_string = type(shownitems[current_item].cmdline) == "string"
-        -- @TODO: remove it:
-        if menubar.menu_gen == menubar_module.dmenugen then
-            menubar_module.dmenugen.add_history_record(shownitems[current_item].cmdline)
-            menubar_module.dmenugen.history_save()
-        end
-        ----------
-        local command = shownitems[current_item].cmdline
-        if is_string then
-            command = command:gsub("^TERM:", menubar.term_prefix)
-            if with_shell then
-                awful.spawn.with_shell(command)
-            else
-                awful.spawn.spawn(command)
-            end
+    elseif o.action then
+        return o.action({item=o, menubar_instance=menubar, alt=with_shell})
+    elseif o.cmdline then
+        local command = o.cmdline
+        command = command:gsub("^TERM:", menubar.term_prefix)
+        if with_shell then
+            awful.spawn.with_shell(command)
         else
-            shownitems[current_item].cmdline()
+            awful.spawn.spawn(command)
         end
         -- Let awful.prompt execute dummy exec_callback and
         -- done_callback to stop the keygrabber properly.
@@ -273,10 +264,9 @@ function menubar:menulist_update(scr)
     -- Add the applications according to their name and cmdline
     for i, v in ipairs(self.menu_entries) do
         v.focused = false
-        local is_string = type(v.cmdline) == "string"
         if not current_category or v.category == current_category then
-            if string.match(v.name, pattern) or (is_string and string.match(v.cmdline, pattern)) then
-                if string.match(v.name, "^" .. pattern) or (is_string and string.match(v.cmdline, "^" .. pattern)) then
+            if string.match(v.name, pattern) or (v.cmdline and string.match(v.cmdline, pattern)) then
+                if string.match(v.name, "^" .. pattern) or (v.cmdline and string.match(v.cmdline, "^" .. pattern)) then
                     table.insert(shownitems, v)
                 else
                     table.insert(match_inside, v)
@@ -353,7 +343,7 @@ local function prompt_keypressed_callback(mod, key, comm, scr)
         -- @TODO: remove it:
         if menubar.menu_gen == menubar_module.dmenugen then
             menubar_module.dmenugen.remove_history_record(
-                shownitems[current_item].cmdline
+                menubar.shownitems[current_item].cmdline
             )
             menubar_module.dmenugen.history_save()
             menubar_module.dmenugen.history_check_load()

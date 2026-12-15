@@ -151,6 +151,24 @@ function menu_gen.history_save(id)
 end
 ------------------------------------------------------------------------------
 
+function menu_gen.action(args)
+    local item = args.item
+    local menubar_instance = args.menubar_instance
+    local alt = args.alt
+    local command = item.cmdline
+    menu_gen.add_history_record(command)
+    menu_gen.history_save()
+    command = command:gsub("^TERM:", menubar_instance.term_prefix)
+    if alt then
+        awful.spawn.with_shell(command)
+    else
+        awful.spawn.spawn(command)
+    end
+    return false
+end
+
+------------------------------------------------------------------------------
+
 --- Generate an array of all visible menu entries.
 -- @return all menu entries.
 function menu_gen.generate(callback)
@@ -172,6 +190,7 @@ function menu_gen.generate(callback)
             {
                 name = command,
                 cmdline = command,
+                action = menu_gen.action,
                 icon = nil,
                 category = nil
             }
