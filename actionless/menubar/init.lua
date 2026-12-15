@@ -118,6 +118,7 @@ function menubar_module.create(...)
     menubar.term_prefix = args.term_prefix or menubar_module.utils.terminal .. " -e "
 
     menubar.history_path = args.history_path or (gfs.get_cache_dir() .. "/history_menu")
+    menubar.extra_prompt_callback = args.extra_prompt_callback
     menubar.default_action = args.default_action
 
 
@@ -315,6 +316,19 @@ end
 -- @param comm The current command in the prompt.
 -- @return if the function processed the callback, new awful.prompt command, new awful.prompt prompt text.
 local function prompt_keypressed_callback(mod, key, comm, scr)
+    if menubar.extra_prompt_callback then
+        local custom_prompt_callback_result = menubar.extra_prompt_callback{
+            mod = mod,
+            key = key,
+            comm = comm,
+            scr = scr,
+            item = shownitems[current_item],
+            menubar_instance = menubar,
+        }
+        if custom_prompt_callback_result then
+            return custom_prompt_callback_result
+        end
+    end
     if key == "Left" or (mod.Control and key == "j") then
         current_item = math.max(current_item - 1, 1)
         return true
@@ -339,18 +353,6 @@ local function prompt_keypressed_callback(mod, key, comm, scr)
     elseif key == "End" then
         current_item = #shownitems
         return true
-    elseif key == "Delete" then
-        -- @TODO:  allow extending hotkeys
-        -- @TODO: remove it:
-        if menubar.menu_gen == menubar_module.dmenugen then
-            menubar_module.dmenugen.remove_history_record(
-                menubar.shownitems[current_item].cmdline
-            )
-            menubar_module.dmenugen.history_save()
-            menubar_module.dmenugen.history_check_load()
-            menubar:refresh(scr)
-            return true
-        end
     elseif key == "space" and mod.Control then
         -- add to the cmdline
         nlog(current_item)
@@ -383,6 +385,7 @@ function menubar:show(scr)
     local border_width = theme.menubar_border_width or theme.menu_border_width or 0
     local border_color = theme.menubar_border_color or theme.menu_border_color
     local font = theme.menubar_font or theme.font or "Monospace 10"
+
 
     local scr_idx_str = tostring(scr.index)
     local instance = self:get_instance(scr)

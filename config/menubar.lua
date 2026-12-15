@@ -21,6 +21,7 @@ function menubars.init(context)
     cache_entries = false,
     menu_gen = dmenugen,
     default_action = dmenugen.action,
+    extra_prompt_callback = dmenugen.extra_prompt_callback,
   }
 
   context.menu.clients_menubar = menubar.create{

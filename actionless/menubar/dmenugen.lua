@@ -167,6 +167,25 @@ function menu_gen.action(args)
     return false
 end
 
+function menu_gen.extra_prompt_callback(args)
+  local mod = args.mod
+  local key = args.key
+  local comm = args.comm
+  local scr = args.scr
+
+  local item = args.item
+  local menubar_instance = args.menubar_instance
+
+  if key == "Delete" then
+    dmenugen.remove_history_record(item.cmdline)
+    dmenugen.history_save()
+    dmenugen.history_check_load()
+    menubar_instance:refresh(scr)
+    return true
+  end
+  return false
+end
+
 ------------------------------------------------------------------------------
 
 --- Generate an array of all visible menu entries.
