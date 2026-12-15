@@ -317,16 +317,17 @@ end
 -- @return if the function processed the callback, new awful.prompt command, new awful.prompt prompt text.
 local function prompt_keypressed_callback(mod, key, comm, scr)
     if menubar.extra_prompt_callback then
-        local custom_prompt_callback_result = menubar.extra_prompt_callback{
-            mod = mod,
-            key = key,
-            comm = comm,
-            scr = scr,
-            item = shownitems[current_item],
-            menubar_instance = menubar,
-        }
-        if custom_prompt_callback_result then
-            return custom_prompt_callback_result
+        local handled, new_command, new_prompt =
+            menubar.extra_prompt_callback{
+                mod = mod,
+                key = key,
+                comm = comm,
+                scr = scr,
+                item = shownitems[current_item],
+                menubar_instance = menubar,
+            }
+        if handled then
+            return handled, new_command, new_prompt
         end
     end
     if key == "Left" or (mod.Control and key == "j") then
