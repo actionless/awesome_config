@@ -98,7 +98,8 @@ function menubar_module.create(...)
     local menubar = {}
     menubar.instance = {}
     menubar.menu_entries = {}
-    menubar.menu_gen = menubar_module.menu_gen
+
+    menubar.menu_gen = args.menu_gen or menubar_module.menu_gen
     menubar.cache_entries = args.cache_entries
     if menubar.cache_entries == nil then
         menubar.cache_entries = menubar_module.cache_entries
