@@ -458,7 +458,7 @@ function menubar:show(scr)
         textbox             = instance.prompt.widget,
         completion_callback = awful.completion.shell,
         history_path        = menubar.history_path,
-        done_callback       = function() self:hide() end,
+        done_callback       = function() self:hide(scr) end,
         changed_callback    = function(query)
             instance.query = query
             self:menulist_update(scr)
@@ -472,10 +472,20 @@ function menubar:show(scr)
     instance.wibox.visible = true
 end
 
+function menubar:remove_instance(scr)
+    scr = get_screen(scr or awful.screen.focused() or 1)
+    local scr_idx_str = tostring(scr.index)
+    self.instance[scr_idx_str] = nil
+end
+
+
 --- Hide the menubar.
-function menubar:hide()
+function menubar:hide(scr)
     local instance = self:get_instance(scr)
     instance.wibox.visible = false
+    if not self.cache_entries then
+        self:remove_instance(scr)
+    end
 end
 
 --- Get a menubar wibox.
