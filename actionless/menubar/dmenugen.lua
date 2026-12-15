@@ -190,7 +190,6 @@ function menu_gen.generate(callback)
             {
                 name = command,
                 cmdline = command,
-                action = menu_gen.action,
                 icon = nil,
                 category = nil
             }

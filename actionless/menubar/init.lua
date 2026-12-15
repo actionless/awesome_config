@@ -118,6 +118,7 @@ function menubar_module.create(...)
     menubar.term_prefix = args.term_prefix or menubar_module.utils.terminal .. " -e "
 
     menubar.history_path = args.history_path or (gfs.get_cache_dir() .. "/history_menu")
+    menubar.default_action = args.default_action
 
 
 -- Private section
@@ -165,8 +166,8 @@ local function perform_action(o, with_shell)
         previous_item = current_item
         current_item = 1
         return true, "", new_prompt
-    elseif o.action then
-        return o.action({item=o, menubar_instance=menubar, alt=with_shell})
+    elseif o.action or menubar.default_action then
+        return (o.action or menubar.default_action)({item=o, menubar_instance=menubar, alt=with_shell})
     elseif o.cmdline then
         local command = o.cmdline
         command = command:gsub("^TERM:", menubar.term_prefix)

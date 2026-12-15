@@ -13,12 +13,14 @@ function menubars.init(context)
   --context.menu.menubar = awesome_menubar.get()
   --context.menu.menubar = menubar.create()
 
+  local dmenugen = require("actionless.menubar.dmenugen")
   context.menu.dmenubar = menubar.create{
     term_prefix = context.cmds.tmux_run,
     position = 'bottom',
     history_path = awful.util.getdir("cache") .. "/history",
     cache_entries = false,
-    menu_gen = require("actionless.menubar.dmenugen"),
+    menu_gen = dmenugen,
+    default_action = dmenugen.action,
   }
 
   context.menu.clients_menubar = menubar.create{
