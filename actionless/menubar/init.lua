@@ -99,8 +99,14 @@ function menubar_module.create(...)
     menubar.instance = {}
     menubar.menu_entries = {}
     menubar.menu_gen = menubar_module.menu_gen
-    menubar.cache_entries = args.cache_entries or menubar_module.cache_entries
-    menubar.show_categories = args.show_categories or menubar_module.show_categories
+    menubar.cache_entries = args.cache_entries
+    if menubar.cache_entries == nil then
+        menubar.cache_entries = menubar_module.cache_entries
+    end
+    menubar.show_categories = args.show_categories
+    if menubar.show_categories == nil then
+        menubar.show_categories = menubar_module.show_categories
+    end
     menubar.geometry = args.geometry or menubar_module.geometry
     menubar.prompt_args = args.prompt_args or menubar_module.prompt_args
     menubar.position = args.position or menubar_module.position
