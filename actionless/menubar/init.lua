@@ -67,7 +67,8 @@ menubar_module.geometry = { width = nil,
                      x = nil,
                      y = nil }
 
-menubar_module.position = "bottom"
+--menubar_module.position = "bottom"
+menubar_module.position = "top"
 
 --- Width of blank space left in the right side.
 menubar_module.right_margin = 50
@@ -108,7 +109,6 @@ function menubar_module.create(...)
     menubar.left_label = args.left_label or menubar_module.left_label
 
     menubar.term_prefix = args.term_prefix or menubar_module.utils.terminal .. " -e "
-    menubar.position = args.position or 'top'
 
 
 -- Private section
