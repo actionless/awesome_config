@@ -117,6 +117,8 @@ function menubar_module.create(...)
 
     menubar.term_prefix = args.term_prefix or menubar_module.utils.terminal .. " -e "
 
+    menubar.history_path = args.history_path or (gfs.get_cache_dir() .. "/history_menu")
+
 
 -- Private section
 local current_item = 1
@@ -461,7 +463,7 @@ function menubar:show(scr)
         prompt              = "Run: ",
         textbox             = instance.prompt.widget,
         completion_callback = awful.completion.shell,
-        history_path        = gfs.get_cache_dir() .. "/history_menu",
+        history_path        = menubar.history_path,
         done_callback       = function() self:hide() end,
         changed_callback    = function(query)
             instance.query = query
